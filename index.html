@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>San Travel Agency – Cheap flights from the UK with baggage prices</title>
+  <meta name="description" content="San Travel Agency, Sheffield. Find flights from UK airports to anywhere in the world, with the price of your baggage included.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#"><span class="logo-mark">✈</span> <span class="agency-name">San Travel Agency</span></a>
+      <nav>
+        <a href="#search">Search flights</a>
+        <a href="#baggage">Baggage guide</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="search">
+    <div class="wrap">
+      <h1>Flights from the UK to anywhere — <span>with your bags priced in</span></h1>
+      <p class="lead">Tell us where you're flying from and what luggage you need. We show the real cost of your holiday flight, not just the headline fare.</p>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <div class="field wide">
+          <label for="from">Flying from</label>
+          <select id="from"></select>
+        </div>
+        <div class="field wide">
+          <label for="to">Going to</label>
+          <select id="to"></select>
+        </div>
+        <div class="field">
+          <label for="trip">Trip</label>
+          <select id="trip">
+            <option value="return">Return</option>
+            <option value="oneway">One way</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="depart">Depart</label>
+          <input type="date" id="depart" required>
+        </div>
+        <div class="field" id="return-wrap">
+          <label for="return">Return</label>
+          <input type="date" id="return">
+        </div>
+        <div class="field small">
+          <label for="pax">Passengers</label>
+          <input type="number" id="pax" min="1" max="9" value="2">
+        </div>
+        <div class="field">
+          <label for="cabin">Class</label>
+          <select id="cabin">
+            <option value="economy">Economy</option>
+            <option value="premium">Premium economy</option>
+            <option value="business">Business</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="bags">Luggage per person</label>
+          <select id="bags"></select>
+        </div>
+        <button class="btn primary search-btn" type="submit">Search flights</button>
+      </form>
+
+      <div class="quick">
+        <span>Popular:</span>
+        <button type="button" data-quick="beach">☀ Beach</button>
+        <button type="button" data-quick="winter-sun">🌴 Winter sun</button>
+        <button type="button" data-quick="city">🏙 City breaks</button>
+        <button type="button" data-quick="family">👨‍👩‍👧 Family</button>
+        <button type="button" data-quick="family-visit">🏠 Visiting family</button>
+        <button type="button" data-quick="ski">⛷ Ski</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap main">
+    <div class="filters" role="group" aria-label="Filter results">
+      <label>Holiday type <select id="type"></select></label>
+      <label>Max £ per person
+        <select id="budget">
+          <option value="0">No limit</option>
+          <option value="100">£100</option>
+          <option value="150">£150</option>
+          <option value="200">£200</option>
+          <option value="300">£300</option>
+          <option value="500">£500</option>
+          <option value="750">£750</option>
+          <option value="1000">£1,000</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="total">Cheapest incl. bags</option>
+          <option value="fare">Cheapest fare only</option>
+          <option value="fastest">Fastest</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="direct"> Direct flights only</label>
+    </div>
+
+    <section id="results" aria-live="polite"></section>
+
+    <p class="disclaimer">
+      Prices shown are <strong>estimated guide prices</strong> based on typical fares for the route, season, day of the week and how far ahead you book.
+      Use the “Live price” buttons to see today's exact fares, or ask us to book it for you.
+      Baggage allowances are typical for standard economy fares and can change — we always confirm before you pay.
+    </p>
+  </main>
+
+  <section class="baggage" id="baggage">
+    <div class="wrap">
+      <h2>Baggage guide: what each airline lets you take</h2>
+      <p class="muted">Low-cost airlines charge for most bags. Long-haul and full-service airlines usually include a hold bag. Fees shown are typical online prices per person, each way — paying at the airport costs much more.</p>
+      <div class="table-scroll">
+        <table id="bag-table">
+          <thead>
+            <tr><th>Airline</th><th>Free small bag</th><th>Cabin bag</th><th>Hold (checked) bag</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="tips">
+        <div><h3>Weigh before you go</h3><p>Excess weight at the airport can cost £10–£15 per kg. Use a luggage scale at home.</p></div>
+        <div><h3>Add bags online</h3><p>Adding a bag when you book is far cheaper than adding it later or at the desk.</p></div>
+        <div><h3>Share a hold bag</h3><p>Couples and families can often share one 23kg bag instead of paying for two smaller ones.</p></div>
+        <div><h3>Long-haul liquids</h3><p>Liquids in hand luggage: max 100ml each, in one clear 1-litre bag, unless the airport has new scanners.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p><strong class="agency-name">San Travel Agency</strong> · Sheffield</p>
+      <p id="footer-contact"></p>
+      <p class="muted">Flights, holidays and family visits from Manchester, Leeds Bradford, East Midlands and every UK airport.</p>
+    </div>
+  </footer>
+
+  <dialog id="enquiry">
+    <form method="dialog" class="enq">
+      <h2>Book with <span class="agency-name">San Travel Agency</span></h2>
+      <pre id="enq-summary"></pre>
+      <label>Your name <input id="enq-name" type="text"></label>
+      <label>Phone or email <input id="enq-contact" type="text"></label>
+      <label>Anything else? <textarea id="enq-notes" rows="2" placeholder="e.g. names as on passports, extra bags, wheelchair help"></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn primary" id="enq-whatsapp">Send on WhatsApp</button>
+        <button type="button" class="btn primary" id="enq-email">Send by email</button>
+        <a class="btn" id="enq-phone" href="#">Call us</a>
+        <button type="button" class="btn" id="enq-copy">Copy details</button>
+        <button type="button" class="btn link" id="enq-close">Close</button>
+      </div>
+      <p id="enq-copied" class="ok" hidden>Copied — paste it into a message to us.</p>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
