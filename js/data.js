@@ -15,8 +15,8 @@
 const AGENCY = {
   name: "San Travel Agency",
   city: "Sheffield",
-  phone: "",      // e.g. "0114 000 0000"
-  whatsapp: "",   // international format, digits only, e.g. "447700900000"
+  phone: "07455 992030",
+  whatsapp: "447455992030", // international format, digits only
   email: "",      // e.g. "bookings@santravel.co.uk"
 };
 
