@@ -17,7 +17,7 @@ const AGENCY = {
   city: "Sheffield",
   phone: "07455 992030",
   whatsapp: "447455992030", // international format, digits only
-  email: "",      // e.g. "bookings@santravel.co.uk"
+  email: "santravel70@gmail.com",
 };
 
 // ---- UK departure airports -------------------------------------------
